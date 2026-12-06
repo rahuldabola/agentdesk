@@ -352,6 +352,12 @@ rather than just return whatever exists.
 **cosine** distance. Re-ingesting a file deletes its previous chunks first, so deleting content
 from a source document actually removes it from retrieval.
 
+Document vectors are cached in `data/embeddings/doc_embeddings.npz` (checked in, keyed by
+model + chunk text), so a cold start rebuilds the index in seconds with **no Gemini call**:
+the API no longer depends on the embedding quota to boot. Only chunks whose text changed are
+embedded; after editing the sample docs, run `python -m scripts.ingest_docs` once and commit
+the updated cache. `AGENTDESK_EMBED_CACHE=` (empty) turns the cache off.
+
 `app/rag/retriever.py` runs a configurable pipeline:
 
 1. **Candidates**: dense top-20 from Chroma and/or BM25 top-20 (`app/rag/bm25.py`, an Okapi

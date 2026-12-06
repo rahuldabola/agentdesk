@@ -54,6 +54,7 @@ class Settings:
     # Embeddings + vector store
     embed_model: str
     embed_batch_size: int
+    embed_cache_path: str
     chroma_dir: str
     collection_name: str
     chunk_size: int
@@ -92,6 +93,10 @@ def get_settings() -> Settings:
         llm_timeout=_float("AGENTDESK_LLM_TIMEOUT", 60.0),
         embed_model=os.environ.get("AGENTDESK_EMBED_MODEL", "gemini-embedding-001"),
         embed_batch_size=_int("AGENTDESK_EMBED_BATCH_SIZE", 64),
+        # Checked-in document vectors, so booting needs no embedding calls. "" disables.
+        embed_cache_path=os.environ.get(
+            "AGENTDESK_EMBED_CACHE", "data/embeddings/doc_embeddings.npz"
+        ),
         chroma_dir=os.environ.get("AGENTDESK_CHROMA_DIR", "./chroma_db"),
         collection_name=os.environ.get("AGENTDESK_COLLECTION", "agentdesk_docs"),
         chunk_size=_int("AGENTDESK_CHUNK_SIZE", 800),
