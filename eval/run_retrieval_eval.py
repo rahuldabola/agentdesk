@@ -269,6 +269,8 @@ def run(embeddings: str = "cache", rerank: bool = True, set_path: str = SET_PATH
                 {
                     "AGENTDESK_CHROMA_DIR": os.path.join(tmp, "chroma"),
                     "AGENTDESK_COLLECTION": "retrieval-eval",
+                    # The harness supplies its own embedder (cache, live or fake).
+                    "AGENTDESK_EMBED_CACHE": "",
                 },
             )
         )

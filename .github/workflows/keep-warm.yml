@@ -18,4 +18,6 @@ jobs:
     if: vars.SERVICE_URL != ''
     runs-on: ubuntu-latest
     steps:
-      - run: curl -fsS --max-time 90 "${{ vars.SERVICE_URL }}/health" || true
+      # Fails the run (and so emails the repo owner) if the API is still down after
+      # three tries; a silent `|| true` hid a multi-day outage here.
+      - run: curl -fsS --max-time 90 --retry 2 --retry-delay 20 --retry-all-errors "${{ vars.SERVICE_URL }}/health"

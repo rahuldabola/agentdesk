@@ -28,6 +28,8 @@ def isolated_chroma(tmp_path, monkeypatch):
     """Point the whole app at a throwaway Chroma directory and collection."""
     monkeypatch.setenv("AGENTDESK_CHROMA_DIR", str(tmp_path / "chroma"))
     monkeypatch.setenv("AGENTDESK_COLLECTION", "agentdesk-test")
+    # Real cached vectors would mix with fake test embeddings of another dimension.
+    monkeypatch.setenv("AGENTDESK_EMBED_CACHE", "")
     return tmp_path
 
 
